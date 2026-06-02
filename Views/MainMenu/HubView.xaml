@@ -1,0 +1,294 @@
+﻿<UserControl x:Class="MenuPrincipal.Views.HubView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+
+        <!-- Fondo -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#D13BFF" Offset="0"/>
+                <GradientStop Color="#5A1BDA" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- Título -->
+        <TextBlock FontSize="42"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   Margin="0,60,0,0">
+
+            <Run Text="SELECCIONA UN "/>
+            <Run Text="MODO DE JUEGO"/>
+
+        </TextBlock>
+
+        <!-- CONTENEDOR -->
+        <Grid Width="900"
+              Height="450"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- VIDEOS -->
+            <Border Grid.Row="0"
+                    Grid.Column="0"
+                    Width="250"
+                    Height="170"
+                    Margin="10"
+                    CornerRadius="30"
+                    Cursor="Hand"
+                    MouseLeftButtonDown="Videos_Click">
+
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#FF9A3D" Offset="0"/>
+                        <GradientStop Color="#FF6200" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="12"
+                                      ShadowDepth="5"
+                                      Opacity="0.4"/>
+                </Border.Effect>
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="🎥"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               Margin="0,15,0,10"/>
+
+                    <TextBlock Text="VIDEOS"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- IMÁGENES -->
+            <Border Grid.Row="0"
+                    Grid.Column="1"
+                    Width="250"
+                    Height="170"
+                    Margin="10"
+                    CornerRadius="30"
+                    Cursor="Hand"
+                    MouseLeftButtonDown="Imagenes_Click">
+                    
+
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#33D6FF" Offset="0"/>
+                        <GradientStop Color="#008CFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="12"
+                                      ShadowDepth="5"
+                                      Opacity="0.4"/>
+                </Border.Effect>
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="🖼️"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               Margin="0,15,0,10"/>
+
+                    <TextBlock Text="IMÁGENES"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- CUENTO -->
+            <Border Grid.Row="0"
+                    Grid.Column="2"
+                    Width="250"
+                    Height="170"
+                    Margin="10"
+                    CornerRadius="30"
+                    Cursor="Hand"
+                    MouseLeftButtonDown="Cuento_Click">
+
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#96FF4B" Offset="0"/>
+                        <GradientStop Color="#59B800" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="12"
+                                      ShadowDepth="5"
+                                      Opacity="0.4"/>
+                </Border.Effect>
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="📖"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               Margin="0,15,0,10"/>
+
+                    <TextBlock Text="CUENTO"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- FONOLOGÍA -->
+            <Border Grid.Row="1"
+                    Grid.Column="0"
+                    Width="250"
+                    Height="170"
+                    Margin="10"
+                    CornerRadius="30"
+                    Cursor="Hand"
+                    HorizontalAlignment="Right"
+                    MouseLeftButtonDown="Fonologia_Click">
+
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#FF5EC4" Offset="0"/>
+                        <GradientStop Color="#D91B8C" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="12"
+                                      ShadowDepth="5"
+                                      Opacity="0.4"/>
+                </Border.Effect>
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="🔊"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               Margin="0,15,0,10"/>
+
+                    <TextBlock Text="FONOLOGÍA"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- DECODIFICACIÓN -->
+            <Border Grid.Row="1"
+        Grid.Column="1"
+        Width="250"
+        Height="170"
+        Margin="10"
+        CornerRadius="30"
+        Cursor="Hand"
+        HorizontalAlignment="Left"
+        MouseLeftButtonDown="Decodificacion_Click">
+
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#FFD93D" Offset="0"/>
+                        <GradientStop Color="#FF9900" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="12"
+                          ShadowDepth="5"
+                          Opacity="0.4"/>
+                </Border.Effect>
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="🧠"
+                   FontSize="48"
+                   HorizontalAlignment="Center"
+                   Margin="0,15,0,10"/>
+
+                    <TextBlock Text="DECODIFICACIÓN"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Border>
+        </Grid>
+
+        <!-- BOTÓN REGRESAR -->
+        <Button Content="← REGRESAR"
+                Click="btnRegresar_Click"
+                Width="180"
+                Height="55"
+                FontSize="22"
+                FontWeight="Bold"
+                Foreground="White"
+                BorderThickness="0"
+                Cursor="Hand"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Margin="30">
+
+            <Button.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#FF5E5E" Offset="0"/>
+                    <GradientStop Color="#D92B2B" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="18">
+
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="10"
+                                              ShadowDepth="4"
+                                              Opacity="0.4"/>
+                        </Border.Effect>
+
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+
+                    </Border>
+
+                </ControlTemplate>
+            </Button.Template>
+
+        </Button>
+
+    </Grid>
+
+</UserControl>

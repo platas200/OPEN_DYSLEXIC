@@ -1,0 +1,267 @@
+﻿<UserControl x:Class="MenuPrincipal.Views.Videos.DictadoVideoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+
+        <!-- FONDO -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#D13BFF" Offset="0"/>
+                <GradientStop Color="#5A1BDA" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- CONTENIDO -->
+        <StackPanel VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+
+            <!-- TITULO -->
+            <TextBlock Text="ESCUCHA Y SELECCIONA LA PALABRA CORRECTA"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <!-- PANEL -->
+            <Border Width="920"
+                    Padding="25"
+                    Background="#22FFFFFF"
+                    CornerRadius="35">
+
+                <StackPanel>
+
+                    <!-- VIDEO -->
+                    <Border Width="760"
+                            Height="300"
+                            Background="Black"
+                            CornerRadius="25"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,25">
+
+                        <MediaElement x:Name="videoPlayer"
+                                      LoadedBehavior="Manual"
+                                      UnloadedBehavior="Stop"
+                                      Stretch="Uniform"/>
+
+                    </Border>
+
+                    <!-- INSTRUCCION -->
+                    <TextBlock Text="Selecciona la palabra correcta"
+                               FontSize="28"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,20"/>
+
+                    <!-- OPCIONES -->
+                    <UniformGrid Rows="2"
+                                 Columns="2"
+                                 Width="760"
+                                 Margin="0,0,0,20">
+
+                        <!-- OPCION 1 -->
+                        <Grid Margin="10">
+
+                            <Button x:Name="btnOpcion1"
+                                    Click="Respuesta_Click"
+                                    Content="Ferocarril"
+                                    Height="70"
+                                    FontSize="22"
+                                    FontWeight="Bold"
+                                    Cursor="Hand"/>
+
+                            <TextBlock x:Name="icono1"
+                                       FontSize="34"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,15,0"/>
+
+                        </Grid>
+
+                        <!-- OPCION 2 -->
+                        <Grid Margin="10">
+
+                            <Button x:Name="btnOpcion2"
+                                    Click="Respuesta_Click"
+                                    Content="Ferocaril"
+                                    Height="70"
+                                    FontSize="22"
+                                    FontWeight="Bold"
+                                    Cursor="Hand"/>
+
+                            <TextBlock x:Name="icono2"
+                                       FontSize="34"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,15,0"/>
+
+                        </Grid>
+
+                        <!-- OPCION 3 -->
+                        <Grid Margin="10">
+
+                            <Button x:Name="btnOpcion3"
+                                    Click="Respuesta_Click"
+                                    Content="Ferrocaril"
+                                    Height="70"
+                                    FontSize="22"
+                                    FontWeight="Bold"
+                                    Cursor="Hand"/>
+
+                            <TextBlock x:Name="icono3"
+                                       FontSize="34"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,15,0"/>
+
+                        </Grid>
+
+                        <!-- OPCION 4 -->
+                        <Grid Margin="10">
+
+                            <Button x:Name="btnOpcion4"
+                                    Click="Respuesta_Click"
+                                    Content="Ferrocarril"
+                                    Height="70"
+                                    FontSize="22"
+                                    FontWeight="Bold"
+                                    Cursor="Hand"/>
+
+                            <TextBlock x:Name="icono4"
+                                       FontSize="34"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,15,0"/>
+
+                        </Grid>
+
+                    </UniformGrid>
+
+                    <!-- BOTON SIGUIENTE -->
+                    <Button x:Name="btnSiguiente"
+                            Content="SIGUIENTE NIVEL ➜"
+                            Width="300"
+                            Height="70"
+                            FontSize="24"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            HorizontalAlignment="Center"
+                            Visibility="Collapsed"
+                            Click="btnSiguiente_Click">
+
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#00D26A" Offset="0"/>
+                                <GradientStop Color="#00994D" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="20">
+
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="10"
+                                                          ShadowDepth="4"
+                                                          Opacity="0.4"/>
+                                    </Border.Effect>
+
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+
+                                </Border>
+
+                            </ControlTemplate>
+
+                        </Button.Template>
+
+                    </Button>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+        <!-- PANTALLA FINAL -->
+        <Grid x:Name="panelFinal"
+      Background="#CC000000"
+      Visibility="Collapsed">
+
+            <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+                <!-- CHECK -->
+                <TextBlock Text="✔"
+                   FontSize="120"
+                   Foreground="#00FF88"
+                   HorizontalAlignment="Center">
+
+                    <TextBlock.RenderTransform>
+                        <ScaleTransform x:Name="checkScale"
+                                ScaleX="0"
+                                ScaleY="0"/>
+                    </TextBlock.RenderTransform>
+
+                </TextBlock>
+
+                <!-- TEXTO -->
+                <TextBlock Text="¡SECCIÓN COMPLETADA!"
+                   FontSize="42"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   HorizontalAlignment="Center"
+                   Margin="0,20,0,40"/>
+
+                <!-- BOTON -->
+                <Button Content="VOLVER AL MENÚ"
+                Click="VolverMenu_Click"
+                Width="320"
+                Height="75"
+                FontSize="26"
+                FontWeight="Bold"
+                Foreground="White"
+                BorderThickness="0"
+                Cursor="Hand">
+
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#FF9A3D" Offset="0"/>
+                            <GradientStop Color="#FF6200" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+
+                            <Border Background="{TemplateBinding Background}"
+                            CornerRadius="22">
+
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="12"
+                                              ShadowDepth="5"
+                                              Opacity="0.4"/>
+                                </Border.Effect>
+
+                                <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+
+                            </Border>
+
+                        </ControlTemplate>
+                    </Button.Template>
+
+                </Button>
+
+            </StackPanel>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,106 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Audios\Fonologia\GOLPES1.mp3" />
+    <None Remove="Assets\Audios\Fonologia\GOLPES2.mp3" />
+    <None Remove="Assets\Audios\Fonologia\GOLPES3.mp3" />
+    <None Remove="Assets\Audios\Fonologia\GOLPES4.mp3" />
+    <None Remove="Assets\Audios\Fonologia\GOLPES5.mp3" />
+    <None Remove="Assets\Audios\Fonologia\INTRUSO1.mp3" />
+    <None Remove="Assets\Audios\Fonologia\INTRUSO2.mp3" />
+    <None Remove="Assets\Audios\Fonologia\INTRUSO3.mp3" />
+    <None Remove="Assets\Audios\Fonologia\INTRUSO4.mp3" />
+    <None Remove="Assets\Audios\Fonologia\INTRUSO5.mp3" />
+    <None Remove="Assets\Imagenes\AUTOMOVIL.png" />
+    <None Remove="Assets\Imagenes\HELICOPTERO.png" />
+    <None Remove="Assets\Imagenes\LLAVES.png" />
+    <None Remove="Assets\Imagenes\TELEVISION.png" />
+    <None Remove="Assets\Imagenes\TORTILLAS.png" />
+    <None Remove="Assets\Videos\COCODRILO.mp4" />
+    <None Remove="Assets\Videos\CUENTO.mp4" />
+    <None Remove="Assets\Videos\FERROCARRIL.mp4" />
+    <None Remove="Assets\Videos\GATO.mp4" />
+    <None Remove="Assets\Videos\HIPOPOTAMO.mp4" />
+    <None Remove="Assets\Videos\ORNITORRINCO.mp4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Audios\Fonologia\GOLPES1.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audios\Fonologia\GOLPES2.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audios\Fonologia\GOLPES3.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audios\Fonologia\GOLPES4.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audios\Fonologia\GOLPES5.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Assets\Imagenes\AUTOMOVIL.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Imagenes\HELICOPTERO.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Imagenes\LLAVES.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Imagenes\TELEVISION.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Imagenes\TORTILLAS.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Content Include="Assets\Audios\Fonologia\INTRUSO1.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audios\Fonologia\INTRUSO2.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audios\Fonologia\INTRUSO3.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audios\Fonologia\INTRUSO4.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audios\Fonologia\INTRUSO5.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Videos\COCODRILO.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Videos\CUENTO.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Videos\FERROCARRIL.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Videos\GATO.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Videos\HIPOPOTAMO.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Videos\ORNITORRINCO.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <Folder Include="Styles\" />
+  </ItemGroup>
+
+</Project>

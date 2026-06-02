@@ -1,0 +1,580 @@
+﻿<UserControl x:Class="MenuPrincipal.Views.Cuento.CuentoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+
+        <!-- FONDO -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#D13BFF" Offset="0"/>
+                <GradientStop Color="#5A1BDA" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- DECORACIONES -->
+        <Ellipse Width="500"
+                 Height="500"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Top"
+                 Margin="-150,-150,0,0">
+
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#40FFFFFF" Offset="0"/>
+                    <GradientStop Color="Transparent" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+
+        </Ellipse>
+
+        <Ellipse Width="450"
+                 Height="450"
+                 HorizontalAlignment="Right"
+                 VerticalAlignment="Bottom"
+                 Margin="0,0,-120,-120">
+
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#30FFFFFF" Offset="0"/>
+                    <GradientStop Color="Transparent" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+
+        </Ellipse>
+
+        <!-- PANEL PRINCIPAL -->
+        <Border Width="1250"
+                Height="820"
+                CornerRadius="40"
+                Background="#1EFFFFFF"
+                BorderBrush="#40FFFFFF"
+                BorderThickness="2"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="35"
+                                  ShadowDepth="0"
+                                  Opacity="0.35"/>
+            </Border.Effect>
+
+            <Grid>
+
+                <!-- VIDEO -->
+                <Grid x:Name="panelVideo">
+
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+
+                        <TextBlock Text="LA MANZANA EN EL ÁRBOL"
+                                   FontSize="42"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,25"/>
+
+                        <Border Width="900"
+                                Height="500"
+                                Background="Black"
+                                CornerRadius="25">
+
+                            <MediaElement x:Name="videoCuento"
+                                          LoadedBehavior="Manual"
+                                          UnloadedBehavior="Stop"
+                                          Stretch="UniformToFill"/>
+
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,30,0,0">
+
+                            <!-- REPRODUCIR -->
+                            <Button Width="220"
+                                    Height="65"
+                                    Content="▶ REPRODUCIR"
+                                    Click="BtnReproducir_Click"
+                                    FontSize="22"
+                                    FontWeight="Bold"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand">
+
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#00D26A" Offset="0"/>
+                                        <GradientStop Color="#00A651" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="22">
+
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+
+                            </Button>
+
+                            <!-- CONTINUAR -->
+                            <Button Width="250"
+                                    Height="65"
+                                    Margin="20,0,0,0"
+                                    Content="CONTINUAR"
+                                    Click="BtnContinuar_Click"
+                                    FontSize="22"
+                                    FontWeight="Bold"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand">
+
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#00B8FF" Offset="0"/>
+                                        <GradientStop Color="#0078FF" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="22">
+
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+
+                            </Button>
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- PREGUNTAS -->
+                <Grid x:Name="panelPreguntas"
+                      Visibility="Collapsed">
+
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+
+                        <TextBlock Text="RESPONDE LAS PREGUNTAS"
+                                   FontSize="40"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,40"/>
+
+                        <Border Width="850"
+                                Height="180"
+                                Background="#F8F8F8"
+                                CornerRadius="30">
+
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="20"
+                                                  ShadowDepth="0"
+                                                  Opacity="0.20"/>
+                            </Border.Effect>
+
+                            <TextBlock x:Name="txtPregunta"
+                                       FontSize="34"
+                                       FontWeight="Bold"
+                                       Foreground="#333333"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       Width="700"/>
+
+                        </Border>
+                        <TextBlock x:Name="txtEstadoPregunta"
+           FontSize="32"
+           FontWeight="Bold"
+           HorizontalAlignment="Center"
+           Margin="0,20,0,0"
+           Visibility="Collapsed"/>
+
+                        <!-- RESPUESTA -->
+                        <TextBox x:Name="txtRespuesta"
+                                 Width="500"
+                                 Height="65"
+                                 FontSize="28"
+                                 Margin="0,40,0,0"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 BorderThickness="0"
+                                 Background="#F5F5F5"
+                                 Foreground="#333333">
+
+                            <TextBox.Effect>
+                                <DropShadowEffect BlurRadius="15"
+                                                  ShadowDepth="0"
+                                                  Opacity="0.15"/>
+                            </TextBox.Effect>
+
+                        </TextBox>
+
+                        <!-- BOTÓN -->
+                        <Button Width="250"
+                                Height="65"
+                                Margin="0,35,0,0"
+                                Content="VERIFICAR"
+                                Click="BtnVerificar_Click"
+                                FontSize="24"
+                                FontWeight="Bold"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Cursor="Hand">
+
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#00D26A" Offset="0"/>
+                                    <GradientStop Color="#00A651" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="22">
+
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"/>
+
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+
+                        </Button>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- ===================== -->
+                <!-- ACTIVIDAD 2 -->
+                <!-- ===================== -->
+
+                <Grid x:Name="panelActividad2"
+      Visibility="Collapsed">
+
+                    <StackPanel VerticalAlignment="Center"
+                HorizontalAlignment="Center">
+
+                        <!-- TÍTULO -->
+
+                        <TextBlock Text="ORDENA LA HISTORIA"
+                   FontSize="42"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,35"/>
+
+                        <!-- CONTENEDOR -->
+
+                        <Grid Width="1100"
+              Height="500">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- TARJETAS -->
+
+                            <Border Grid.Column="0"
+                    Background="#F8F8F8"
+                    CornerRadius="30"
+                    Padding="20">
+
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="20"
+                                      ShadowDepth="0"
+                                      Opacity="0.20"/>
+                                </Border.Effect>
+
+                                <StackPanel x:Name="panelOpciones"/>
+
+                            </Border>
+
+                            <!-- FLECHA -->
+
+                            <TextBlock Grid.Column="1"
+                       Text="➜"
+                       FontSize="70"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+
+                            <!-- ORDEN -->
+
+                            <Border Grid.Column="2"
+                    Background="#F8F8F8"
+                    CornerRadius="30"
+                    Padding="20">
+
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="20"
+                                      ShadowDepth="0"
+                                      Opacity="0.20"/>
+                                </Border.Effect>
+
+                                <StackPanel x:Name="panelOrden"/>
+
+                            </Border>
+
+                        </Grid>
+
+                        <!-- BOTÓN -->
+
+                        <Button x:Name="btnVerificarOrden"
+                Width="280"
+                Height="65"
+                Margin="0,35,0,0"
+                Content="VERIFICAR"
+                Click="BtnVerificarOrden_Click"
+                FontSize="24"
+                FontWeight="Bold"
+                Foreground="White"
+                BorderThickness="0"
+                Cursor="Hand">
+
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="1,1">
+
+                                    <GradientStop Color="#00D26A"
+                                  Offset="0"/>
+
+                                    <GradientStop Color="#00A651"
+                                  Offset="1"/>
+
+                                </LinearGradientBrush>
+                            </Button.Background>
+
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+
+                                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="22">
+
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+
+                                    </Border>
+
+                                </ControlTemplate>
+                            </Button.Template>
+
+                        </Button>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- ===================== -->
+                <!-- ACTIVIDAD 3 -->
+                <!-- ===================== -->
+
+                <Grid x:Name="panelActividad3"
+      Visibility="Collapsed">
+
+                    <StackPanel VerticalAlignment="Center"
+                HorizontalAlignment="Center">
+
+                        <!-- TÍTULO -->
+
+                        <TextBlock Text="RELACIONA EL PERSONAJE"
+                   FontSize="42"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,35"/>
+
+                        <!-- CONTENEDOR -->
+
+                        <Grid Width="1100">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- PERSONAJES -->
+
+                            <StackPanel Grid.Column="0"
+                        x:Name="panelPersonajes"/>
+
+                            <!-- FLECHAS -->
+
+                            <StackPanel Grid.Column="1"
+                        VerticalAlignment="Center">
+
+                                <TextBlock Text="➜"
+                           FontSize="50"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,15"/>
+
+                                <TextBlock Text="➜"
+                           FontSize="50"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,15"/>
+
+                                <TextBlock Text="➜"
+                           FontSize="50"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,15"/>
+
+                            </StackPanel>
+
+                            <!-- ACCIONES -->
+
+                            <StackPanel Grid.Column="2"
+                        x:Name="panelAcciones"/>
+
+                        </Grid>
+
+                        <!-- BOTÓN -->
+
+                        <Button Width="280"
+                Height="65"
+                Margin="0,40,0,0"
+                Content="VERIFICAR"
+                Click="BtnVerificarActividad3_Click"
+                FontSize="24"
+                FontWeight="Bold"
+                Foreground="White"
+                BorderThickness="0"
+                Cursor="Hand">
+
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="1,1">
+
+                                    <GradientStop Color="#00D26A"
+                                  Offset="0"/>
+
+                                    <GradientStop Color="#00A651"
+                                  Offset="1"/>
+
+                                </LinearGradientBrush>
+                            </Button.Background>
+
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+
+                                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="22">
+
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+
+                                    </Border>
+
+                                </ControlTemplate>
+                            </Button.Template>
+
+                        </Button>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- FINAL -->
+                <Grid x:Name="panelFinal"
+                      Background="#CC000000"
+                      Visibility="Collapsed"
+                      Opacity="0">
+
+                    <Grid.RenderTransform>
+                        <ScaleTransform x:Name="scaleFinal"
+                                        ScaleX="0.7"
+                                        ScaleY="0.7"/>
+                    </Grid.RenderTransform>
+
+                    <Border Width="600"
+                            Height="420"
+                            CornerRadius="35"
+                            Background="White"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="30"
+                                              ShadowDepth="0"
+                                              Opacity="0.25"/>
+                        </Border.Effect>
+
+                        <StackPanel VerticalAlignment="Center"
+                                    HorizontalAlignment="Center">
+
+                            <TextBlock Text="✔"
+                                       FontSize="120"
+                                       Foreground="#00C853"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="¡ACTIVIDAD COMPLETADA!"
+                                       FontSize="34"
+                                       FontWeight="Bold"
+                                       Foreground="#333333"
+                                       Margin="20"/>
+
+                            <Button Width="300"
+                                    Height="65"
+                                    Content="VOLVER AL MENÚ"
+                                    Click="BtnVolverMenu_Click"
+                                    FontSize="22"
+                                    FontWeight="Bold"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand">
+
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#7C4DFF" Offset="0"/>
+                                        <GradientStop Color="#512DA8" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="22">
+
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+
+                            </Button>
+
+                        </StackPanel>
+
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,369 @@
+﻿<UserControl x:Class="MenuPrincipal.Views.Fonologia.FonologiaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+
+        <!-- OPCIONES -->
+        <Style x:Key="OpcionStyle"
+               TargetType="Button">
+
+            <Setter Property="Width" Value="280"/>
+            <Setter Property="Height" Value="110"/>
+            <Setter Property="Margin" Value="15"/>
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Background">
+                <Setter.Value>
+
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+
+                        <GradientStop Color="#00B8FF"
+                                      Offset="0"/>
+
+                        <GradientStop Color="#0078FF"
+                                      Offset="1"/>
+
+                    </LinearGradientBrush>
+
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="25">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+
+                        </Border>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+        <!-- NUMEROS -->
+        <Style x:Key="NumeroStyle"
+               TargetType="Button">
+
+            <Setter Property="Width" Value="110"/>
+            <Setter Property="Height" Value="110"/>
+            <Setter Property="Margin" Value="15"/>
+            <Setter Property="FontSize" Value="38"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Background">
+                <Setter.Value>
+
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+
+                        <GradientStop Color="#FF9A3D"
+                                      Offset="0"/>
+
+                        <GradientStop Color="#FF6200"
+                                      Offset="1"/>
+
+                    </LinearGradientBrush>
+
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="55">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+
+                        </Border>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid>
+
+        <!-- FONDO -->
+        <Grid.Background>
+
+            <LinearGradientBrush StartPoint="0,0"
+                                 EndPoint="1,1">
+
+                <GradientStop Color="#D13BFF"
+                              Offset="0"/>
+
+                <GradientStop Color="#5A1BDA"
+                              Offset="1"/>
+
+            </LinearGradientBrush>
+
+        </Grid.Background>
+
+        <!-- PANEL -->
+        <Border Width="1200"
+                Height="780"
+                CornerRadius="40"
+                Background="#1EFFFFFF"
+                BorderBrush="#40FFFFFF"
+                BorderThickness="2"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <Border.Effect>
+
+                <DropShadowEffect BlurRadius="35"
+                                  ShadowDepth="0"
+                                  Opacity="0.35"/>
+
+            </Border.Effect>
+
+            <Grid>
+
+                <!-- ===================== -->
+                <!-- SUBSECCION 1 -->
+                <!-- ===================== -->
+
+                <Grid x:Name="panelIntruso">
+
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+
+                        <TextBlock Text="EL INTRUSO SILÁBICO"
+                                   FontSize="42"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,15"/>
+
+                        <TextBlock x:Name="txtNivelIntruso"
+                                   FontSize="20"
+                                   Foreground="#EEEEEE"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,35"/>
+
+                        <!-- AUDIO -->
+
+                        <Button Width="280"
+                                Height="80"
+                                Content="🔊 ESCUCHAR"
+                                Click="BtnAudioIntruso_Click"
+                                Style="{StaticResource OpcionStyle}"/>
+
+                        <!-- OPCIONES -->
+
+                        <WrapPanel HorizontalAlignment="Center"
+                                   Margin="0,45,0,0">
+
+                            <Button x:Name="btnIntruso1"
+                                    Click="BtnIntruso_Click"
+                                    Style="{StaticResource OpcionStyle}"/>
+
+                            <Button x:Name="btnIntruso2"
+                                    Click="BtnIntruso_Click"
+                                    Style="{StaticResource OpcionStyle}"/>
+
+                            <Button x:Name="btnIntruso3"
+                                    Click="BtnIntruso_Click"
+                                    Style="{StaticResource OpcionStyle}"/>
+
+                        </WrapPanel>
+
+                        <!-- RESULTADO -->
+
+                        <TextBlock x:Name="txtResultadoIntruso"
+                                   FontSize="50"
+                                   FontWeight="Bold"
+                                   Visibility="Collapsed"
+                                   Margin="0,40,0,20"
+                                   HorizontalAlignment="Center"/>
+
+                        <!-- SIGUIENTE -->
+
+                        <Button x:Name="btnSiguienteIntruso"
+                                Width="260"
+                                Height="65"
+                                Content="SIGUIENTE"
+                                Visibility="Collapsed"
+                                Click="BtnSiguienteIntruso_Click"
+                                Style="{StaticResource OpcionStyle}"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- ===================== -->
+                <!-- SUBSECCION 2 -->
+                <!-- ===================== -->
+
+                <Grid x:Name="panelGolpes"
+                      Visibility="Collapsed">
+
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+
+                        <TextBlock Text="CUENTA LOS GOLPES DE VOZ"
+                                   FontSize="42"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock x:Name="txtNivelGolpes"
+                                   FontSize="20"
+                                   Foreground="#EEEEEE"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,10,0,35"/>
+
+                        <!-- AUDIO -->
+
+                        <Button Width="280"
+                                Height="80"
+                                Content="🔊 ESCUCHAR"
+                                Click="BtnAudioGolpes_Click"
+                                Style="{StaticResource OpcionStyle}"/>
+
+                        <!-- NUMEROS -->
+
+                        <WrapPanel HorizontalAlignment="Center"
+                                   Margin="0,50,0,0">
+
+                            <Button Content="1"
+                                    Tag="1"
+                                    Click="BtnNumero_Click"
+                                    Style="{StaticResource NumeroStyle}"/>
+
+                            <Button Content="2"
+                                    Tag="2"
+                                    Click="BtnNumero_Click"
+                                    Style="{StaticResource NumeroStyle}"/>
+
+                            <Button Content="3"
+                                    Tag="3"
+                                    Click="BtnNumero_Click"
+                                    Style="{StaticResource NumeroStyle}"/>
+
+                            <Button Content="4"
+                                    Tag="4"
+                                    Click="BtnNumero_Click"
+                                    Style="{StaticResource NumeroStyle}"/>
+
+                            <Button Content="5"
+                                    Tag="5"
+                                    Click="BtnNumero_Click"
+                                    Style="{StaticResource NumeroStyle}"/>
+
+                        </WrapPanel>
+
+                        <!-- RESULTADO -->
+
+                        <TextBlock x:Name="txtResultadoGolpes"
+                                   FontSize="50"
+                                   FontWeight="Bold"
+                                   Visibility="Collapsed"
+                                   Margin="0,40,0,20"
+                                   HorizontalAlignment="Center"/>
+
+                        <!-- SIGUIENTE -->
+
+                        <Button x:Name="btnSiguienteGolpes"
+                                Width="260"
+                                Height="65"
+                                Content="SIGUIENTE"
+                                Visibility="Collapsed"
+                                Click="BtnSiguienteGolpes_Click"
+                                Style="{StaticResource OpcionStyle}"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- FINAL -->
+
+                <Grid x:Name="panelFinal"
+                      Background="#CC000000"
+                      Visibility="Collapsed"
+                      Opacity="0">
+
+                    <Grid.RenderTransform>
+
+                        <ScaleTransform x:Name="scaleFinal"
+                                        ScaleX="0.7"
+                                        ScaleY="0.7"/>
+
+                    </Grid.RenderTransform>
+
+                    <Border Width="600"
+                            Height="420"
+                            CornerRadius="35"
+                            Background="White"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                        <StackPanel VerticalAlignment="Center"
+                                    HorizontalAlignment="Center">
+
+                            <TextBlock Text="✔"
+                                       FontSize="120"
+                                       Foreground="#00C853"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="¡FONOLOGÍA COMPLETADA!"
+                                       FontSize="34"
+                                       FontWeight="Bold"
+                                       Foreground="#333333"
+                                       Margin="20"/>
+
+                            <Button Width="280"
+                                    Height="65"
+                                    Content="VOLVER AL MENÚ"
+                                    Click="BtnVolverMenu_Click"
+                                    Style="{StaticResource OpcionStyle}"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+        </Border>
+
+        <!-- AUDIOS -->
+
+        <MediaElement x:Name="audioPlayer"
+                      LoadedBehavior="Manual"
+                      UnloadedBehavior="Stop"
+                      Visibility="Collapsed"/>
+
+    </Grid>
+
+</UserControl>

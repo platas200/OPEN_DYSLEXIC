@@ -1,0 +1,21 @@
+﻿<Window x:Class="MenuPrincipal.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+        Title="OpenDyslexic"
+
+        WindowState="Maximized"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+
+        Background="Black">
+
+    <Grid>
+
+        <ContentControl x:Name="MainContent"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"/>
+
+    </Grid>
+
+</Window>
